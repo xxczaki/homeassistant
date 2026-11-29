@@ -9,7 +9,7 @@ conditions in the automations evaluate against real state.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import AsyncIterator, Iterable
 from pathlib import Path
 
 import pytest
@@ -89,6 +89,24 @@ def _entity_ids(call: ServiceCall) -> list[str]:
     if data_eid:
         ids.extend([data_eid] if isinstance(data_eid, str) else list(data_eid))
     return ids
+
+
+@pytest.fixture(autouse=True)
+async def _stop_automations_on_teardown(hass: HomeAssistant) -> AsyncIterator[None]:
+    """Detach automation triggers before HA shuts down.
+
+    Tests often end while a `for:` or time-pattern trigger still has a
+    timer pending. Since HA 2026.10 those timers are no longer marked
+    cancel_on_shutdown, so the plugin's lingering-timer check fails the
+    test. Turning every automation off cancels them, and the check still
+    catches any other leaked timer.
+    """
+    yield
+    if hass.services.has_service("automation", "turn_off"):
+        await hass.services.async_call(
+            "automation", "turn_off", {"entity_id": "all"}, blocking=True
+        )
+        await hass.async_block_till_done()
 
 
 @pytest.fixture
