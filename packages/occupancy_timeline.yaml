@@ -1,0 +1,26 @@
+# Display-only mirrors of the room motion sensors for the Presence view's
+# occupancy timeline. `delay_off` keeps each one "on" for at least 10 minutes
+# so short motion bursts are wide enough to see on a 12h timeline.
+# Nothing should automate on these – use the real motion sensors instead.
+template:
+  - binary_sensor:
+      - name: Living Room occupancy timeline
+        unique_id: occupancy_timeline_living_room
+        device_class: occupancy
+        state: "{{ is_state('binary_sensor.living_room_motion_occupancy', 'on') }}"
+        delay_off: "00:10:00"
+      - name: Hallway occupancy timeline
+        unique_id: occupancy_timeline_hallway
+        device_class: occupancy
+        state: "{{ is_state('binary_sensor.hallway_motion_occupancy', 'on') }}"
+        delay_off: "00:10:00"
+      - name: Bathroom occupancy timeline
+        unique_id: occupancy_timeline_bathroom
+        device_class: occupancy
+        state: "{{ is_state('binary_sensor.bathroom_motion_occupancy', 'on') }}"
+        delay_off: "00:10:00"
+      - name: Laundry Room occupancy timeline
+        unique_id: occupancy_timeline_laundry_room
+        device_class: occupancy
+        state: "{{ is_state('binary_sensor.laundry_room_motion_occupancy', 'on') }}"
+        delay_off: "00:10:00"
