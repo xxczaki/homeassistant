@@ -1,0 +1,5 @@
+# Applied to the Presence view. Dims the "Clear" stretches of the occupancy
+# timeline so the "Detected" bars stand out. The timeline only accepts hex.
+Presence:
+  state-binary_sensor-occupancy-off-color: "#2a2a2a"
+  state-binary_sensor-occupancy-on-color: "#ffa500"

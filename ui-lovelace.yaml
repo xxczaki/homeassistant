@@ -581,6 +581,7 @@ views:
   # ── Presence Debug ────────────────────────────────────────
   - title: Presence
     icon: mdi:motion-sensor
+    theme: Presence
     type: sections
     sections:
       - type: grid
@@ -628,11 +629,11 @@ views:
           - type: history-graph
             hours_to_show: 12
             entities:
-              - entity: binary_sensor.living_room_motion_occupancy
+              - entity: binary_sensor.living_room_occupancy_timeline
                 name: Living Room
-              - entity: binary_sensor.hallway_motion_occupancy
+              - entity: binary_sensor.hallway_occupancy_timeline
                 name: Hallway
-              - entity: binary_sensor.bathroom_motion_occupancy
+              - entity: binary_sensor.bathroom_occupancy_timeline
                 name: Bathroom
-              - entity: binary_sensor.laundry_room_motion_occupancy
+              - entity: binary_sensor.laundry_room_occupancy_timeline
                 name: Laundry Room
